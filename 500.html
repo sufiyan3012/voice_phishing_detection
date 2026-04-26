@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="fw-bold">500</h1>
+  <p class="text-muted">Something went wrong, but the app stayed up for your demo.</p>
+  <a class="btn btn-dark" href="{{ url_for('main.dashboard') }}">Go to Dashboard</a>
+</div>
+{% endblock %}

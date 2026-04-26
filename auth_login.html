@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h4 class="mb-1 fw-bold">Login</h4>
+        <p class="text-muted small mb-4">Secure access to your analysis dashboard.</p>
+
+        <form method="post" class="vstack gap-3">
+          <div>
+            <label class="form-label">Email</label>
+            <input name="email" type="email" class="form-control" placeholder="you@company.com" required>
+          </div>
+
+          <div>
+            <label class="form-label">Password</label>
+            <input name="password" type="password" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <button class="btn btn-dark w-100">Sign in</button>
+
+          <div class="text-center small">
+            No account? <a href="{{ url_for('main.register') }}">Create one</a>
+          </div>
+
+          <div class="small text-muted mt-2">
+            Demo admin: <span class="font-monospace">admin@demo.local</span> / <span class="font-monospace">Admin@123</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

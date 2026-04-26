@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h3 class="fw-bold mb-1">History</h3>
+    <div class="text-muted small">All analyses stored locally in SQLite.</div>
+  </div>
+  <a class="btn btn-dark" href="{{ url_for('main.analyze') }}">New Analysis</a>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    {% if not pagination %}
+      <div class="text-muted">No history available.</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr class="text-muted small">
+              <th>ID</th>
+              <th>Time (UTC)</th>
+              <th>Type</th>
+              <th>Prediction</th>
+              <th>Probability</th>
+              <th>Risk</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in pagination.items %}
+              <tr>
+                <td class="fw-semibold">#{{ r.id }}</td>
+                <td class="small">{{ r.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+                <td><span class="badge bg-light text-dark">{{ r.analysis_type }}</span></td>
+                <td class="fw-semibold">{{ r.prediction }}</td>
+                <td class="font-monospace">{{ "%.3f"|format(r.probability) }}</td>
+                <td>
+                  <span class="badge
+                    {% if r.risk_level=='Low' %}bg-success
+                    {% elif r.risk_level=='Medium' %}bg-warning text-dark
+                    {% elif r.risk_level=='High' %}bg-danger
+                    {% else %}bg-dark{% endif %}
+                  ">{{ r.risk_level }}</span>
+                </td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-dark" href="{{ url_for('main.result', run_id=r.id) }}">View</a>
+                  <a class="btn btn-sm btn-dark" href="{{ url_for('main.report', run_id=r.id) }}">PDF</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="d-flex justify-content-between align-items-center">
+        <div class="small text-muted">
+          Page {{ pagination.page }} of {{ pagination.pages }}
+        </div>
+        <ul class="pagination mb-0">
+          <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('main.history', page=pagination.prev_num) }}">Prev</a>
+          </li>
+          <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('main.history', page=pagination.next_num) }}">Next</a>
+          </li>
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

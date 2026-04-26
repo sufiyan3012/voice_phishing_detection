@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h3 class="fw-bold mb-1">Dashboard</h3>
+    <div class="text-muted small">Operational overview of your voice phishing analyses.</div>
+  </div>
+  <a class="btn btn-dark" href="{{ url_for('main.analyze') }}">New Analysis</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">Total Runs</div>
+        <div class="display-6 fw-bold">{{ summary.total }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">High/Critical</div>
+        <div class="display-6 fw-bold">{{ summary.high_crit }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">Avg Phish Probability</div>
+        <div class="display-6 fw-bold">{{ summary.avg_prob }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="text-muted small">Last Run</div>
+        <div class="fw-semibold">{{ summary.last_run }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="fw-semibold">Risk Distribution</div>
+          <span class="badge bg-secondary">Chart.js</span>
+        </div>
+        <canvas id="riskChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="fw-semibold">Run Trend (Last 14 Days)</div>
+          <span class="badge bg-secondary">Chart.js</span>
+        </div>
+        <canvas id="trendChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.DASH = {{ chart_data | tojson }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

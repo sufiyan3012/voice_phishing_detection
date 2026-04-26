@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h4 class="mb-1 fw-bold">Create account</h4>
+        <p class="text-muted small mb-4">Local-only authentication (no email setup required).</p>
+
+        <form method="post" class="vstack gap-3">
+          <div>
+            <label class="form-label">Name</label>
+            <input name="name" type="text" class="form-control" placeholder="Your Name" required>
+          </div>
+
+          <div>
+            <label class="form-label">Email</label>
+            <input name="email" type="email" class="form-control" placeholder="you@company.com" required>
+          </div>
+
+          <div>
+            <label class="form-label">Password</label>
+            <input name="password" type="password" class="form-control" placeholder="Create a strong password" required>
+            <div class="form-text">Stored securely using Werkzeug hashing.</div>
+          </div>
+
+          <button class="btn btn-dark w-100">Create</button>
+
+          <div class="text-center small">
+            Already have an account? <a href="{{ url_for('main.login') }}">Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

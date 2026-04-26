@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <h3 class="fw-bold mb-1">Analyze</h3>
+    <div class="text-muted small mb-4">
+      Provide a transcript (text) or upload a <span class="fw-semibold">WAV</span> call recording.
+      No external APIs. Local-only ML + audio forensics.
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" class="vstack gap-3">
+          <div>
+            <label class="form-label">Transcript / Notes (optional)</label>
+            <textarea class="form-control" name="text_input" rows="6"
+              placeholder="Example: 'This is bank support. Share your OTP immediately...'"></textarea>
+            <div class="form-text">
+              Tip: Text analysis detects social-engineering patterns like OTP requests, urgency, threats, link installs.
+            </div>
+          </div>
+
+          <div class="text-center text-muted fw-semibold">— OR —</div>
+
+          <div>
+            <label class="form-label">Upload WAV audio (optional)</label>
+            <input class="form-control" type="file" name="audio_file" accept=".wav" />
+            <div class="form-text">
+              WAV only (demo-friendly: no ffmpeg, no codecs, no GPU).
+            </div>
+          </div>
+
+          <button class="btn btn-dark btn-lg">Run Analysis</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">What happens in a run?</div>
+        <ul class="small text-muted mb-0">
+          <li>Extracts forensic features (audio) or heuristic signals (text)</li>
+          <li>Local ML estimates phishing probability</li>
+          <li>Risk level assigned (Low → Critical)</li>
+          <li>Run saved to SQLite history</li>
+          <li>Evidence hash chained in JSON ledger</li>
+          <li>PDF export available</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-3">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Alert simulation</div>
+        <div class="small text-muted">
+          For High/Critical runs, the system prints a simulated alert to the terminal and shows UI warnings.
+          (No email/OAuth setup needed.)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
